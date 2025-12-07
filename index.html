@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Madgujju's • Gaming Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1f2933 0, #020617 50%, #000 100%);
+      color: #e5e7eb;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Layout */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to right, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.5));
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .logo-img {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 2px solid #38bdf8;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #38bdf8, #4f46e5);
+      font-size: 0.7rem;
+    }
+
+    .logo-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      opacity: 0.8;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    .pill {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 0.15rem 0.75rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      opacity: 0.9;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.9fr);
+      gap: 2rem;
+      align-items: center;
+      padding: 2rem 0 1.5rem;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4vw, 2.7rem);
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-title span {
+      background: linear-gradient(to right, #38bdf8, #a855f7, #f97316);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+      color: #9ca3af;
+      max-width: 32rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.4rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      background: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s, border-color 0.15s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, #0ea5e9, #6366f1);
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 38px rgba(37, 99, 235, 0.6);
+    }
+
+    .btn-ghost {
+      border-color: rgba(148, 163, 184, 0.6);
+      background: radial-gradient(circle at top left, rgba(148, 163, 184, 0.16), transparent);
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-1px);
+      background: radial-gradient(circle at top left, rgba(148, 163, 184, 0.24), transparent);
+    }
+
+    .hero-meta {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      color: #9ca3af;
+      align-items: center;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+    }
+
+    /* Right hero card */
+    .hero-card {
+      border-radius: 1.4rem;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.09), transparent 60%),
+        radial-gradient(circle at bottom, rgba(129, 140, 248, 0.14), #020617);
+      padding: 1.25rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.9);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .status-pill {
+      border-radius: 999px;
+      padding: 0.18rem 0.6rem;
+      font-size: 0.7rem;
+      border: 1px solid rgba(34, 197, 94, 0.8);
+      color: #bbf7d0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .server-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.55rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      font-size: 0.78rem;
+      gap: 0.75rem;
+    }
+
+    .server-row-main {
+      display: flex;
+      flex-direction: column;
+      gap: 0.05rem;
+    }
+
+    .server-name {
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .server-ip {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+        Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.7rem;
+      color: #9ca3af;
+    }
+
+    .server-meta {
+      font-size: 0.7rem;
+      text-align: right;
+      color: #9ca3af;
+    }
+
+    .pill-tag {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 0.2rem 0.6rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .friends-grid,
+    .servers-grid,
+    .memories-grid,
+    .profiles-grid {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .section-title {
+      margin-top: 1.2rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #9ca3af;
+    }
+
+    .card {
+      border-radius: 1.1rem;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: radial-gradient(circle at top left, rgba(148, 163, 184, 0.25), rgba(15, 23, 42, 1));
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.88rem;
+    }
+
+    .card-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 2px solid rgba(248, 250, 252, 0.85);
+      background: radial-gradient(circle at top, #38bdf8, #4f46e5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .muted {
+      font-size: 0.76rem;
+      color: #9ca3af;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #e5e7eb;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .small-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: #9ca3af;
+    }
+
+    /* Memories images */
+    .memory-images {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+    }
+
+    .memory-images img {
+      width: 100%;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 0.55rem;
+      border: 1px solid rgba(15, 23, 42, 0.9);
+    }
+
+    @media (max-width: 640px) {
+      .memory-images {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        height: auto;
+      }
+    }
+
+    /* Profile form */
+    .profile-form {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .profile-form label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.78rem;
+      color: #d1d5db;
+    }
+
+    .profile-form input,
+    .profile-form select,
+    .profile-form textarea {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 0.6rem;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      padding: 0.4rem 0.55rem;
+      color: #e5e7eb;
+      font-size: 0.85rem;
+      resize: vertical;
+      min-height: 34px;
+    }
+
+    .profile-form textarea {
+      min-height: 70px;
+    }
+
+    .profile-form button {
+      margin-top: 0.3rem;
+      justify-content: center;
+      width: 100%;
+    }
+
+    footer {
+      max-width: 1100px;
+      margin: 1.5rem auto 2rem;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #6b7280;
+      border-top: 1px solid rgba(55, 65, 81, 0.9);
+      padding-top: 1.2rem;
+    }
+
+    @media (max-width: 800px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="logo">
+        <div class="logo-img">
+          <!-- Replace mg-logo.png with your real logo file -->
+          <img src="mg-logo.png" alt="MG Logo" onerror="this.parentElement.textContent='MG';" />
+        </div>
+        <span>Madgujju's</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#servers">Servers</a>
+        <a href="#memories">Memories</a>
+        <a href="#friends">Squad</a>
+        <a href="#profiles">Profiles</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <span class="pill">
+          <span class="dot"></span> MG Lobby Online · India
+        </span>
+
+        <h1 class="hero-title">
+          Welcome to <span>Madgujju's</span><br />
+          The Home of MG Gamers.
+        </h1>
+
+        <p class="hero-sub">
+          One hub for all Madgujju's gamers. BGMI clutches, Valorant rage rounds,
+          Minecraft late-night builds — all our moments and all our people in one place.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="window.location.href='#servers'">
+            🎮 View MG Servers
+          </button>
+          <button class="btn btn-ghost" onclick="window.location.href='#profiles'">
+            👤 Create Your Profile
+          </button>
+        </div>
+
+        <div class="hero-meta">
+          <span>🎮 Games: BGMI · Valorant · Minecraft</span>
+          <span>•</span>
+          <span>MG vibes only · tryhard but friendly</span>
+        </div>
+      </div>
+
+      <!-- Right Hero Card -->
+      <aside class="hero-card">
+        <div class="card-header">
+          <span class="muted">Live MG Status</span>
+          <span class="status-pill">
+            <span class="status-dot"></span>
+            Lobbies active now
+          </span>
+        </div>
+
+        <div class="server-row">
+          <div class="server-row-main">
+            <span class="server-name">Minecraft • MG World</span>
+            <span class="server-ip">play.madgujjus-mc.fun:25565</span>
+          </div>
+          <div class="server-meta">
+            <div>🟢 6 / 20 online</div>
+            <div class="small-label">Survival · No cheats</div>
+          </div>
+        </div>
+
+        <div class="server-row">
+          <div class="server-row-main">
+            <span class="server-name">Valorant • MG Stack</span>
+            <span class="server-ip">Lobby code: #MG5STK</span>
+          </div>
+          <div class="server-meta">
+            <div>⭐ Gold / Plat</div>
+            <div class="small-label">Mumbai server</div>
+          </div>
+        </div>
+
+        <div class="server-row">
+          <div class="server-row-main">
+            <span class="server-name">BGMI • MG Customs</span>
+            <span class="server-ip">Room ID: 123456 · Pass: MG</span>
+          </div>
+          <div class="server-meta">
+            <div>👥 Friends only</div>
+            <div class="small-label">Squad · Erangel</div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; margin-top:0.5rem; font-size:0.75rem; color:#9ca3af;">
+          <span>Ping: ~40–60 ms (India)</span>
+          <span>MG Peak time: After 9 PM</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Servers Section -->
+    <section id="servers">
+      <h2 class="section-title">MG Servers & Lobbies</h2>
+      <div class="servers-grid">
+        <article class="card">
+          <div class="card-header-row">
+            <div>
+              <div class="small-label">Minecraft</div>
+              <div>MGCraft • Survival SMP</div>
+            </div>
+            <span class="pill-tag">24/7 Online</span>
+          </div>
+          <p class="muted">
+            Classic MG Minecraft server. No griefing, no hacks, only creative chaos.
+            Hard mode, keep inventory OFF.
+          </p>
+          <div class="stat-row">
+            <span>IP: <strong>play.madgujjus-mc.fun</strong></span>
+            <span>🧱 Version: 1.20+</span>
+          </div>
+          <div class="stat-row">
+            <span>🔒 Whitelist: MG friends</span>
+            <span>Owner: Madgujju</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header-row">
+            <div>
+              <div class="small-label">Valorant</div>
+              <div>MG Night Grind</div>
+            </div>
+            <span class="pill-tag">Ranked Stack</span>
+          </div>
+          <p class="muted">
+            Full MG 5-stack. If you tilt and AFK, you owe the squad one treat next day.
+          </p>
+          <div class="stat-row">
+            <span>Avg rank: Gold / Plat</span>
+            <span>Server: Mumbai</span>
+          </div>
+          <div class="stat-row">
+            <span>Agents: Any (just no instalock troll)</span>
+            <span>Time: 9 PM – 1 AM</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header-row">
+            <div>
+              <div class="small-label">BGMI</div>
+              <div>MG Customs & Classics</div>
+            </div>
+            <span class="pill-tag">Custom Rooms</span>
+          </div>
+          <p class="muted">
+            TDM, classics, customs with MG squad. Memes allowed, stream sniping not.
+          </p>
+          <div class="stat-row">
+            <span>Room ID/Pass: shared in Discord</span>
+            <span>Mode: Squad</span>
+          </div>
+          <div class="stat-row">
+            <span>🔥 Send your best clutch clips</span>
+            <span>Device: Anything 60fps+</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Memories Section -->
+    <section id="memories">
+      <h2 class="section-title">MG Game Memories</h2>
+      <div class="memories-grid">
+        <!-- BGMI Memories -->
+        <article class="card">
+          <div class="card-header-row">
+            <div>
+              <div class="small-label">BGMI</div>
+              <div>MG Chicken Dinner Moments</div>
+            </div>
+            <span class="pill-tag">Highlights</span>
+          </div>
+          <p class="muted">
+            Those 1v4 clutches, last zone prayers, and random car explosions. Add your
+            favourite BGMI screenshots here.
+          </p>
+          <div class="memory-images">
+            <!-- Replace these image paths with your real BGMI screenshots -->
+            <img src="images/bgmi (1).jpg" alt="BGMI memory 1" />
+            <img src="images/bgmi (2).jpg" alt="BGMI memory 2" />
+            <img src="images/bgmi (3).jpg" alt="BGMI memory 3" />
+            <img src="images/bgmi (1).jpg" alt="BGMI memory 1" />
+            <img src="images/bgmi (2).jpg" alt="BGMI memory 2" />
+            <img src="images/bgmi (3).jpg" alt="BGMI memory 3" />
+
+          </div>
+        </article>
+
+        <!-- Valorant Memories -->
+        <article class="card">
+          <div class="card-header-row">
+            <div>
+              <div class="small-label">Valorant</div>
+              <div>MG Ace & Clutch Wall</div>
+            </div>
+            <span class="pill-tag">Clips</span>
+          </div>
+          <p class="muted">
+            Ace rounds, ninja defuses, 1 taps and full chaos. Save your best Valorant
+            memories here.
+          </p>
+          <div class="memory-images">
+            <!-- Replace these with Valorant screenshots -->
+            <img src="images/valo1.jpg" alt="Valorant memory 1" />
+            <img src="images/valo2.jpg" alt="Valorant memory 2" />
+            <img src="images/valo3.jpg" alt="Valorant memory 3" />
+          </div>
+        </article>
+
+        <!-- Minecraft Memories -->
+        <article class="card">
+          <div class="card-header-row">
+            <div>
+              <div class="small-label">Minecraft</div>
+              <div>MG Builds & Chaos</div>
+            </div>
+            <span class="pill-tag">Screenshots</span>
+          </div>
+          <p class="muted">
+            First base, nether disasters, crazy redstone and random lava falls.
+            Upload your favourite MG Minecraft moments.
+          </p>
+          <div class="memory-images">
+            <!-- Replace with Minecraft screenshots -->
+            <img src="images/mc1.jpg" alt="Minecraft memory 1" />
+            <img src="images/mc2.jpg" alt="Minecraft memory 2" />
+            <img src="images/mc3.jpg" alt="Minecraft memory 3" />
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Friends / Squad Section -->
+    <section id="friends">
+      <h2 class="section-title">Madgujju's Squad</h2>
+      <div class="friends-grid">
+        <!-- Example profiles – you and friends can edit these manually -->
+        <article class="card">
+          <div class="card-header-row">
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+              <div class="avatar">MG</div>
+              <div>
+                <div><strong>Madgujju</strong></div>
+                <div class="muted">Founder · All Games</div>
+              </div>
+            </div>
+            <span class="pill-tag">Leader</span>
+          </div>
+          <p class="muted">
+            The brain of MG. If server crashes, this guy is getting all the messages.
+          </p>
+          <div class="stat-row">
+            <span>Fav games: BGMI / Minecraft</span>
+            <span>Role: IGL · Clutch</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header-row">
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+              <div class="avatar">V</div>
+              <div>
+                <div><strong>Viper</strong></div>
+                <div class="muted">Valorant Demon</div>
+              </div>
+            </div>
+            <span class="pill-tag">Top Frag</span>
+          </div>
+          <p class="muted">
+            Either drops 30 bombs or whiffs every shot. No middle ground, always fun.
+          </p>
+          <div class="stat-row">
+            <span>Fav game: Valorant</span>
+            <span>Role: Duelist / Entry</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header-row">
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+              <div class="avatar">S</div>
+              <div>
+                <div><strong>Sky</strong></div>
+                <div class="muted">Support & Heals</div>
+              </div>
+            </div>
+            <span class="pill-tag">Support</span>
+          </div>
+          <p class="muted">
+            Last one alive, always reviving, always carrying utilities. Lowkey MVP.
+          </p>
+          <div class="stat-row">
+            <span>Fav game: BGMI</span>
+            <span>Role: Support / Healer</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Profiles Section -->
+    <section id="profiles" style="margin-top:2.3rem;">
+      <h2 class="section-title">Create Your MG Profile</h2>
+      <div class="card" style="margin-top:0.9rem;">
+        <p class="muted">
+          Any MG friend can create their own profile here. Fill the form and it will
+          instantly appear below (on your device). For permanent save, Madgujju can later
+          convert the best ones into fixed cards in the code.
+        </p>
+
+        <form id="profile-form" class="profile-form">
+          <label>
+            Nickname / IGN
+            <input type="text" id="profile-name" placeholder="e.g. MGShadow" required />
+          </label>
+          <label>
+            Favourite Game
+            <select id="profile-game">
+              <option value="BGMI">BGMI</option>
+              <option value="Valorant">Valorant</option>
+              <option value="Minecraft">Minecraft</option>
+              <option value="All">All of them</option>
+            </select>
+          </label>
+          <label>
+            Role
+            <input type="text" id="profile-role" placeholder="e.g. IGL, Support, Top frag" />
+          </label>
+          <label>
+            Short Bio
+            <textarea id="profile-bio" placeholder="Write something funny or cool about you..."></textarea>
+          </label>
+          <label>
+            Favourite MG Moment
+            <textarea id="profile-moment" placeholder="Your best clutch, ace or memory..."></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">
+            ➕ Add My MG Profile
+          </button>
+        </form>
+      </div>
+
+      <div class="profiles-grid" id="profiles-grid">
+        <!-- New profiles will appear here via JS -->
+      </div>
+    </section>
+
+    <!-- Contact / Discord -->
+    <section id="contact" style="margin-top:2.3rem;">
+      <h2 class="section-title">Join Madgujju's Crew</h2>
+      <div class="card" style="margin-top:0.9rem;">
+        <p class="muted">
+          Want to join MG lobbies? DM Madgujju or ping in Discord with your IGN and game.
+          If we know you from real life, school, work or ranked queues, you're welcome.
+        </p>
+        <div class="stat-row" style="margin-top:0.5rem;">
+          <div>
+            <div class="small-label">Discord</div>
+            <div><strong>discord.gg/your-MG-link</strong></div>
+          </div>
+          <div>
+            <div class="small-label">Contact</div>
+            <div>DM: <strong>@yourDiscordName</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> Madgujju's. MG gamers only.</span>
+    <span>Built with 🖤, lag, and late-night lobbies.</span>
+  </footer>
+
+  <script>
+    // Set current year automatically
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Simple in-browser profile creator (no database, only on page)
+    const profileForm = document.getElementById("profile-form");
+    const profilesGrid = document.getElementById("profiles-grid");
+
+    profileForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("profile-name").value.trim();
+      const game = document.getElementById("profile-game").value;
+      const role = document.getElementById("profile-role").value.trim() || "MG Member";
+      const bio = document.getElementById("profile-bio").value.trim() || "MG gamer.";
+      const moment = document.getElementById("profile-moment").value.trim() || "Still collecting memories. 😎";
+
+      if (!name) return;
+
+      const initial = name.charAt(0).toUpperCase();
+
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="card-header-row">
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <div class="avatar">${initial}</div>
+            <div>
+              <div><strong>${name}</strong></div>
+              <div class="muted">${role}</div>
+            </div>
+          </div>
+          <span class="pill-tag">${game}</span>
+        </div>
+        <p class="muted">${bio}</p>
+        <div class="stat-row">
+          <span><span class="small-label">Fav MG Moment</span><br>${moment}</span>
+        </div>
+      `;
+
+      profilesGrid.prepend(card);
+      profileForm.reset();
+    });
+  </script>
+</body>
+</html>
